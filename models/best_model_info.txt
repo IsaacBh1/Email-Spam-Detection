@@ -1,0 +1,27 @@
+Email Spam Detection - selected model
+=====================================
+Selected experiment : E2 TF-IDF + MultinomialNB
+Algorithm           : Multinomial NB
+Features            : TF-IDF (20k)
+Selection rule      : Best Naive Bayes variant by mean 5-fold stratified CV F1 on the training split
+Trained at          : 2026-12-05T02:32:20
+
+Dataset             : 2716 emails (ham=1389, spam=1327)
+Train / test sizes  : 2172 / 544 (stratified 80/20, random_state=42)
+
+Cross-validation (5-fold on the training split)
+  Accuracy          : 0.9876 +/- 0.0071
+  Precision (spam)  : 0.9850 +/- 0.0090
+  Recall    (spam)  : 0.9896 +/- 0.0055
+  F1        (spam)  : 0.9873 +/- 0.0072
+  ROC-AUC           : 0.9982 +/- 0.0022
+
+Final hold-out test evaluation
+  Accuracy          : 0.9835
+  Precision (spam)  : 0.9923
+  Recall    (spam)  : 0.9737
+  F1        (spam)  : 0.9829
+  ROC-AUC           : 0.9975
+  Confusion matrix  : TN=276, FP=2, FN=7, TP=259
+
+Saved pipeline      : models/spam_classifier.joblib

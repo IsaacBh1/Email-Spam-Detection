@@ -1,0 +1,4 @@
+k,inertia,silhouette,adjusted_rand_index,normalized_mutual_info,purity
+2,2583.4718,0.0159,0.0894,0.1893,0.6499
+3,2539.6541,0.0202,0.1153,0.1756,0.6867
+4,2509.9795,0.0226,0.16,0.2148,0.7364

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Raw data and generated datasets (re-downloadable / regenerable)
+data/raw/
+data/archives/
+data/emails.csv
+
+# Generated artifacts
+# The trained model is committed so the web apps work right after cloning.
+models/*.joblib
+!models/spam_classifier.joblib
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpamShield · Email Spam Detector</title>
+  <meta name="description" content="Paste an email and let a TF-IDF + Multinomial Naive Bayes model classify it as spam or ham." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">🛡️</span>
+      <span class="brand-text">
+        <strong>SpamShield</strong>
+        <small>Email Spam Detector</small>
+      </span>
+    </a>
+    <div class="header-meta">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Connecting…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <span class="eyebrow">TF-IDF · Multinomial Naive Bayes</span>
+      <h1>Is this email <span class="grad-text">spam</span> or <span class="grad-text-2">ham</span>?</h1>
+      <p>
+        Paste the subject and body of an email. The model turns the text into
+        TF-IDF features and predicts whether it is unwanted spam or a legitimate
+        message (ham), with the tokens that drove the decision.
+      </p>
+    </section>
+
+    <div class="workspace">
+      <!-- Input card -->
+      <section class="card input-card" aria-labelledby="input-title">
+        <div class="card-head">
+          <h2 id="input-title">✍️ Email to test</h2>
+          <div class="examples">
+            <button type="button" class="chip-btn" data-example="spam">Spam example</button>
+            <button type="button" class="chip-btn" data-example="ham">Ham example</button>
+            <button type="button" class="chip-btn ghost" id="clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <form id="classify-form">
+          <label class="field">
+            <span class="field-label">Subject <em>(optional)</em></span>
+            <input id="subject" name="subject" type="text" autocomplete="off"
+                   placeholder="e.g. CONGRATULATIONS!!! You have WON $1,000,000" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">
+              Email body
+              <em id="char-count">0 characters</em>
+            </span>
+            <textarea id="body" name="body" rows="11" spellcheck="false"
+                      placeholder="Paste the email content here…"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn" id="analyze-btn">
+              <span class="btn-label">Analyze email</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <span class="hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to analyze</span>
+          </div>
+        </form>
+
+        <p class="error" id="error" role="alert" hidden></p>
+      </section>
+
+      <!-- Result card -->
+      <section class="card result-card" aria-labelledby="result-title" aria-live="polite">
+        <div class="card-head">
+          <h2 id="result-title">🔎 Verdict</h2>
+          <span class="badge" id="result-badge" hidden></span>
+        </div>
+
+        <div class="result-empty" id="result-empty">
+          <div class="empty-icon" aria-hidden="true">📬</div>
+          <p>Your prediction will appear here.</p>
+          <span>Paste an email or load an example, then press Analyze.</span>
+        </div>
+
+        <div class="result" id="result" hidden>
+          <div class="verdict-row">
+            <div class="verdict-icon" id="verdict-icon" aria-hidden="true">🚫</div>
+            <div>
+              <p class="verdict-label" id="verdict-label">Spam</p>
+              <p class="verdict-sub" id="verdict-sub">Confidence 98.6%</p>
+            </div>
+          </div>
+
+          <div class="prob-bars">
+            <div class="prob">
+              <div class="prob-head">
+                <span>Spam</span>
+                <strong id="spam-pct">0%</strong>
+              </div>
+              <div class="track"><span class="fill fill-spam" id="spam-bar"></span></div>
+            </div>
+            <div class="prob">
+              <div class="prob-head">
+                <span>Ham (legitimate)</span>
+                <strong id="ham-pct">0%</strong>
+              </div>
+              <div class="track"><span class="fill fill-ham" id="ham-bar"></span></div>
+            </div>
+          </div>
+
+          <div class="tokens-grid">
+            <div class="token-block">
+              <h3>Signals for spam</h3>
+              <div class="token-list" id="spam-tokens"></div>
+            </div>
+            <div class="token-block">
+              <h3>Signals for ham</h3>
+              <div class="token-list" id="ham-tokens"></div>
+            </div>
+          </div>
+
+          <div class="result-foot">
+            <span id="result-stats">—</span>
+            <span id="result-time">—</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Model + how it works -->
+    <section class="info-grid">
+      <article class="card info-card" aria-labelledby="model-title">
+        <h2 id="model-title">🧠 Model in use</h2>
+        <dl class="model-list">
+          <div><dt>Pipeline</dt><dd id="m-name">Loading…</dd></div>
+          <div><dt>Algorithm</dt><dd id="m-algo">—</dd></div>
+          <div><dt>Features</dt><dd id="m-features">—</dd></div>
+          <div><dt>Test F1</dt><dd id="m-f1">—</dd></div>
+          <div><dt>Test accuracy</dt><dd id="m-acc">—</dd></div>
+          <div><dt>ROC-AUC</dt><dd id="m-auc">—</dd></div>
+        </dl>
+        <p class="muted" id="m-trained"></p>
+      </article>
+
+      <article class="card info-card" aria-labelledby="how-title">
+        <h2 id="how-title">⚙️ How it works</h2>
+        <ol class="steps">
+          <li><strong>Preprocess</strong> — lowercase the text and remove stopwords.</li>
+          <li><strong>Vectorize</strong> — convert words into TF-IDF numbers (20,000 features).</li>
+          <li><strong>Classify</strong> — Multinomial Naive Bayes scores spam vs ham.</li>
+          <li><strong>Explain</strong> — show which words pushed the score each way.</li>
+        </ol>
+        <p class="muted">
+          Trained on the academic SpamAssassin corpus (2002–2003 mailing-list emails).
+          Modern business emails can be out of domain, so use this as a teaching demo,
+          not a real email security filter.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Machine Learning project · SpamAssassin · scikit-learn</span>
+    <span>Not a production spam filter</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

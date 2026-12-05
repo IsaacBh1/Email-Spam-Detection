@@ -1,0 +1,10 @@
+K-Means cluster terms (TF-IDF centroids)
+
+K = 2
+  cluster 0: linux, ilug, irish, maintainer, listmaster, subscription, group, users, www, information
+  cluster 1: com, net, http, email, click, subject, free, razor, lists, list
+
+K = 3
+  cluster 0: linux, ilug, irish, maintainer, listmaster, subscription, group, users, www, information
+  cluster 1: razor, lists, net, sourceforge, spamassassin, sf, thinkgeek, users, sightings, spam
+  cluster 2: com, http, click, free, subject, rpm, email, list, www, net

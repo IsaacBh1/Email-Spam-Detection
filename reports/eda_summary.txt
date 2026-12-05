@@ -1,0 +1,35 @@
+Email Spam Detection - EDA summary
+Dataset shape: 2716 rows x 7 columns
+First 5 records:
+label                  subject
+  ham Re: New Sequences Window
+  ham Re: New Sequences Window
+  ham Re: New Sequences Window
+  ham Re: New Sequences Window
+  ham Re: New Sequences Window
+Class distribution:
+label  count  percent
+  ham   1389     51.1
+ spam   1327     48.9
+Missing values:
+subject    13
+body       15
+text        0
+label       0
+Duplicate text rows: 0
+Email length statistics:
+      word_count                   char_count                   
+            mean median min    max       mean  median min    max
+label                                                           
+ham        266.7  167.0  10  14891     1724.8  1083.0  95  92444
+spam       315.5  156.0   2  11626     2075.5  1051.0  18  72692
+Average words per class:
+label
+ham     266.7
+spam    315.5
+Top 15 ham words:
+http (2961), linux (2647), com (2113), list (1900), net (1857), users (1613), subject (1611), ilug (1535), www (1438), listinfo (1427), razor (1237), mailman (1219), lists (951), just (835), rpm (806)
+Top 15 spam words:
+com (2423), email (2154), free (2008), http (1950), subject (1795), click (1488), www (1290), business (1212), mail (1129), money (1101), list (979), information (962), net (932), time (921), address (895)
+
+Figures written to reports/: class_distribution.png, email_length_by_class.png, top_words_by_class.png
