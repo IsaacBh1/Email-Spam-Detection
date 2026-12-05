@@ -87,6 +87,22 @@ pip install -r requirements.txt
 - `easy_ham_2` → legitimate emails → label `ham`
 - `spam_2` → spam emails → label `spam`
 
+### Direct download links
+
+You do **not** need to commit the emails to the repository. Download them straight
+from the public SpamAssassin archive, or simply run `python download_data.py`.
+
+| File | Contents | Size | SHA-256 |
+| --- | --- | --- | --- |
+| [`20030228_easy_ham_2.tar.bz2`](https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham_2.tar.bz2) | legitimate emails (ham) | 1.1 MB | `b4bd3dc5ae5b40f38e99a0e41ad7d16b428b56e818e3a6ffa07330d62004dd38` |
+| [`20030228_spam_2.tar.bz2`](https://spamassassin.apache.org/old/publiccorpus/20030228_spam_2.tar.bz2) | spam emails | 2.0 MB | `40bc444c596ff3e71505ae334f115b16f9b946786ee68f09b921b6b99217fd00` |
+| [Public corpus index](https://spamassassin.apache.org/old/publiccorpus/) | all SpamAssassin subsets | — | — |
+
+The downloaded archives go to `data/archives/`, are extracted into `data/raw/`, and
+are ignored by Git. `data/emails.csv` (about 10 MB) is also generated locally rather
+than committed, so the repository stays small and always reproducible from the
+original source.
+
 The two subsets are roughly balanced (about 1,400 emails each), which avoids the
 "always predict the majority class" trap. `prepare_data.py`:
 
