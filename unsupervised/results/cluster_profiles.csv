@@ -1,0 +1,4 @@
+cluster_id,size,ham_count,spam_count,majority_label,purity,spam_share,top_terms
+0,789,701,88,ham,0.8885,0.1115,"net, com, lists, http, listinfo, sourceforge, razor, rpm, list, spamassassin, sf, fork"
+1,392,384,8,ham,0.9796,0.0204,"linux, ilug, irish, maintainer, listmaster, subscription, group, users, www, information, mailman, list"
+2,991,26,965,spam,0.9738,0.9738,"click, free, email, com, removed, credit, remove, home, receive, business, http, money"

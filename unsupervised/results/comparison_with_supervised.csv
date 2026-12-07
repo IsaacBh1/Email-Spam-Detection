@@ -1,0 +1,14 @@
+approach,model,preprocessing,silhouette,ari,purity,test_accuracy,test_precision,test_recall,test_f1
+Unsupervised,"K-Means (k=3, n_init=10)",tfidf_svd_50_l2,0.1137,0.5923,0.9438,0.932,0.9636,0.8947,0.9279
+Unsupervised,"Agglomerative (linkage=complete, k=5)",raw_tfidf,0.0068,0.4044,0.8485,0.9118,0.9467,0.8684,0.9059
+Unsupervised,"Gaussian Mixture (k=4, cov=diag)",raw_tfidf,0.0229,0.3556,0.8642,0.8621,0.9848,0.7293,0.838
+Unsupervised,"DBSCAN (eps=0.5, min_samples=10)",tfidf_svd_50_l2,0.4154,0.1349,0.8453,0.8676,0.805,0.9624,0.8767
+Unsupervised (no SVD),"K-Means (k=3, n_init=10)",raw_tfidf,0.0216,0.1653,0.7343,0.7426,0.6694,0.9361,0.7806
+Supervised,E2 TF-IDF + MultinomialNB,TF-IDF (20k),,,,0.9835,0.9923,0.9737,0.9829
+Supervised,E3-tuned TF-IDF + stopwords + MultinomialNB (alpha=0.1),TF-IDF (20k) + stopwords (alpha=0.1),,,,0.9798,0.9885,0.9699,0.9791
+Supervised,E1 CountVectorizer + MultinomialNB,CountVectorizer (20k),,,,0.9798,0.9923,0.9662,0.979
+Supervised,E5 TF-IDF + stemming + MultinomialNB,TF-IDF (20k) + stopwords + Porter stemming,,,,0.9761,0.981,0.9699,0.9754
+Supervised,E7 TF-IDF + LogisticRegression,TF-IDF (20k) + stopwords,,,,0.9853,0.9886,0.9812,0.9849
+Supervised,E3 TF-IDF + stopwords + MultinomialNB,TF-IDF (20k) + stopwords,,,,0.9798,0.9848,0.9737,0.9792
+Supervised,E4 TF-IDF + unigrams+bigrams + MultinomialNB,"TF-IDF (30k, 1-2 grams) + stopwords",,,,0.9853,0.9924,0.9774,0.9848
+Supervised,E6 TF-IDF + BernoulliNB,"TF-IDF (20k) + stopwords, binarized",,,,0.9485,0.9722,0.9211,0.9459

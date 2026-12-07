@@ -1,0 +1,29 @@
+Email Spam Detection - Selected Unsupervised Model
+==================================================
+Selected model      : K-Means (k=3) + tfidf_svd_50_l2
+Overall best table  : K-Means (k=3, n_init=10, tfidf_svd_50_l2)
+Selection rule      : Best full-coverage clustering pipeline ranked by post-hoc training-split ARI & Purity (labels withheld during fitting; hold-out test split untouched during selection)
+Trained at          : 2026-12-05T03:27:36
+
+Dataset             : 2716 emails (ham=1389, spam=1327)
+Train / test sizes  : 2172 / 544 (stratified 80/20, random_state=42)
+
+Internal clustering metrics (training split)
+  Inertia           : 1489.81
+  Silhouette        : 0.1137
+  Davies-Bouldin    : 3.0148
+
+External clustering metrics (training split, labels used post-hoc only)
+  ARI               : 0.5923
+  NMI               : 0.5701
+  Purity            : 0.9438
+
+Hold-out test performance (majority label mapped from training clusters)
+  Accuracy          : 0.9320
+  Precision (spam)  : 0.9636
+  Recall    (spam)  : 0.8947
+  F1        (spam)  : 0.9279
+  Confusion matrix  : TN=269, FP=9, FN=28, TP=238
+
+Cluster mapping     : {0: 'ham', 1: 'ham', 2: 'spam'}
+Saved bundle        : unsupervised\models\best_unsupervised_pipeline.joblib
